@@ -1,74 +1,110 @@
-# CodeIgniter 4 Framework
+# Informasi Desa (Sistem Informasi Desa)
 
-## Login Admin
+**Deskripsi singkat**
 
-Gunakan kredensial berikut untuk masuk sebagai admin:
+Sebuah sistem informasi desa sederhana yang dibangun dengan CodeIgniter 4. Mendukung fitur berita, lembaga, profil desa (visi, misi, sambutan), pengaturan situs, dan manajemen pengguna melalui panel admin.
 
-- **Username**: `Admin`
-- **Password**: `12345`
+---
 
-## Login User
+## ⚙️ Fitur utama
 
-Gunakan kredensial berikut untuk masuk sebagai user:
+- Manajemen Berita (CRUD, upload foto, detail berita)
+- Daftar Lembaga Desa (CRUD, foto lembaga)
+- Pengaturan Desa (logo, header, kontak, sosial media, sambutan, visi/misi)
+- Panel Admin dengan autentikasi (Admin dan User)
+- Halaman depan publik yang menampilkan berita, lembaga, peta, dan kontak
+- Upload file (foto) tersimpan di `public/foto/`
+- Pagination untuk halaman Berita front-end (6 per page)
 
-- **Username**: `User`
-- **Password**: `12345`
+---
 
-## What is CodeIgniter?
+## 🔧 Persyaratan server
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+- PHP 8.1 atau lebih baru
+- Ekstensi: `intl`, `mbstring`, `json`, `curl` (opsional), `mysqlnd` (jika pakai MySQL)
+- Webserver di-set ke folder `public/` (Laragon, XAMPP, Nginx, Apache)
 
-This repository holds the distributable version of the framework.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+---
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## 🚀 Setup / Install (Singkat)
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+1. Clone repository:
 
-## Important Change with index.php
+   git clone <repo-url>
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+2. Install dependensi jika diperlukan (project ini memakai composer framework):
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+   composer install
 
-**Please** read the user guide for a better explanation of how CI4 works!
+3. Copy environment file dan sesuaikan:
 
-## Repository Management
+   cp env .env
+   - Sesuaikan konfigurasi database pada `.env` (db.default.\*)
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+4. Impor database (pakai phpMyAdmin atau CLI):
+   - File SQL yang tersedia:
+     - `db_web_kampus_ci4.sql`
+     - `database/db_web_kampus_ci4 (2).sql`
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+   Jika tabel `tbl_desa` belum memiliki kolom `header`, jalankan:
 
-## Contributing
+   ```sql
+   ALTER TABLE tbl_desa ADD COLUMN header TEXT NULL;
+   ```
 
-We welcome contributions from the community.
+5. Pastikan folder writable:
+   - `writable/` dan `public/uploads` (atau `public/foto/`) memiliki permission write.
 
-Please read the [*Contributing to CodeIgniter*](https://github.com/codeigniter4/CodeIgniter4/blob/develop/CONTRIBUTING.md) section in the development repository.
+6. Jalankan aplikasi (Laragon):
+   - Akses melalui virtual host yang mengarah ke folder `public`
+   - Atau jalankan server built-in (dev):
 
-## Server Requirements
+     php spark serve
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+---
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+## 🔐 Kredensial default
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+- Admin
+  - Username: `Admin`
+  - Password: `12345`
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+- User
+  - Username: `User`
+  - Password: `12345`
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+(Catatan: Ubah password setelah setup untuk produksi.)
+
+---
+
+## 🗂 Struktur penting
+
+- `app/Controllers` - Controller aplikasi
+- `app/Models` - Model (akses DB)
+- `app/Views` - View / template
+- `public/` - file publik, asset, uploads
+- `database/` & root SQL - file dump untuk impor DB
+
+---
+
+## 📝 Catatan pengembang & perubahan penting
+
+- `ModelSetting::$allowedFields` sudah ditambahkan `header` agar field header dapat diupdate melalui form.
+- View `v_back_end.php` diubah untuk menggunakan variabel `$setting` yang diteruskan controller, bukan `$this->ModelSetting`.
+- Front Berita sekarang menggunakan pagination (6 item per halaman) di `App\Controllers\Front\Berita`.
+
+---
+
+## 💬 Kontribusi & Laporan bug
+
+Saran, perbaikan, atau laporan bug silakan buat issue atau kirim PR. Sertakan langkah untuk mereproduksi bug dan versi PHP yang dipakai.
+
+---
+
+## 📄 Lisensi
+
+Project ini mengikuti lisensi yang ada pada repository (lihat file `LICENSE`).
+
+---
+
+Jika Anda ingin, saya bisa menambahkan panduan migrasi, skrip seed, atau instruksi deploy lebih spesifik untuk Laragon/Apache/Nginx. 😊

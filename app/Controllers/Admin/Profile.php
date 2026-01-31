@@ -18,11 +18,11 @@ class Profile extends BaseController
 
     public function visimisi()
     {
-        $setting = $this->ModelSetting->DataKampus() ?? [];
+        $setting = $this->ModelSetting->DataDesa() ?? [];
         
         $data = [
             'judul' => 'Profile',
-            'subjudul' => 'Visi & Misi Kampus',
+            'subjudul' => 'Visi & Misi Desa',
             'menu' => 'profile',
             'submenu' => 'visimisi',
             'page' => 'admin/profile/v_visimisi',
@@ -61,7 +61,7 @@ class Profile extends BaseController
 
     public function organisasi()
     {
-        $setting = $this->ModelSetting->DataKampus() ?? [];
+        $setting = $this->ModelSetting->DataDesa() ?? [];
         
         $data = [
             'judul' => 'Profile',
@@ -82,7 +82,7 @@ class Profile extends BaseController
         if ($file && $file->getError() !== 4) {
             // File ada dan valid
             $namaFile = $file->getRandomName();
-            $file->move('uploads/kampus/', $namaFile);
+            $file->move('foto/struktur_organisasi/', $namaFile);
             
             $data = [
                 'organisasi' => $namaFile,

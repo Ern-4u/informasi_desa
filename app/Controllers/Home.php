@@ -32,6 +32,7 @@ class Home extends BaseController
         $data = [
             'berita' => $berita,
             'lembaga' => $lembaga,
+            'setting' => $this->ModelSetting->DataDesa(),
         ];
 
         return view('index', $data);

@@ -17,7 +17,7 @@ class Setting extends BaseController
 
     public function desa()
     {
-        $setting = $this->ModelSetting->DataKampus() ?? [];
+        $setting = $this->ModelSetting->DataDesa() ?? [];
         
         $data = [
             'judul' => 'Setting',
@@ -62,7 +62,7 @@ class Setting extends BaseController
     // ===== HEADER =====
     public function header()
     {
-        $setting = $this->ModelSetting->DataKampus() ?? [];
+        $setting = $this->ModelSetting->DataDesa() ?? [];
         
         $data = [
             'judul' => 'Setting',
@@ -91,7 +91,7 @@ class Setting extends BaseController
         // Update logo header jika ada file
         if ($file && $file->getError() !== 4) {
             $namaFile = $file->getRandomName();
-            $file->move('uploads/logo/', $namaFile);
+            $file->move('foto/logo/', $namaFile);
             $data['logo_desa'] = $namaFile;
         }
         
@@ -106,7 +106,7 @@ class Setting extends BaseController
    
     public function detail_desa()
     {
-        $setting = $this->ModelSetting->DataKampus() ?? [];
+        $setting = $this->ModelSetting->DataDesa() ?? [];
         
         $data = [
             'judul' => 'Setting',
@@ -137,7 +137,7 @@ class Setting extends BaseController
         // Update logo header jika ada file
         if ($file && $file->getError() !== 4) {
             $namaFile = $file->getRandomName();
-            $file->move('uploads/foto/', $namaFile);
+            $file->move('foto/desa/', $namaFile);
             $data['foto_desa'] = $namaFile;
         }
 
@@ -189,7 +189,7 @@ class Setting extends BaseController
     // ===== SAMBUTAN =====
     public function sambutan()
     {
-        $setting = $this->ModelSetting->DataKampus() ?? [];
+        $setting = $this->ModelSetting->DataDesa() ?? [];
         
         $data = [
             'judul' => 'Setting',
@@ -221,7 +221,7 @@ class Setting extends BaseController
 
         if ($file && $file->getError() !== 4) {
             $namaFile = $file->getRandomName();
-            $file->move('uploads/foto/', $namaFile);
+            $file->move('foto/kades/', $namaFile);
             $data['foto_kades'] = $namaFile;
         }
 

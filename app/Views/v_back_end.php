@@ -19,6 +19,10 @@ scratch. This page gets rid of all links and provides the needed markup only.
    <!-- summernote -->
   <link rel="stylesheet" href="<?= base_url('AdminLTE') ?>/plugins/summernote/summernote-bs4.min.css">
 </head>
+<?php
+// Use the controller-passed $setting when available, otherwise load the model as a fallback
+$setting = $setting ?? model('App\Models\ModelSetting')->DataDesa() ?? [];
+?>
 <body class="hold-transition sidebar-mini">
 <div class="wrapper">
 
@@ -40,11 +44,6 @@ scratch. This page gets rid of all links and provides the needed markup only.
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
       <li class="nav-item">
-        <a class="nav-link" data-widget="fullscreen" href="#" role="button">
-          <i class="fas fa-expand-arrows-alt"></i>
-        </a>
-      </li>
-      <li class="nav-item">
         <a class="nav-link" href="<?= base_url('Auth/logout') ?>">
           <i class="fas fa-sign-out-alt"></i> Log Out
         </a>
@@ -57,8 +56,8 @@ scratch. This page gets rid of all links and provides the needed markup only.
   <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="<?= base_url('Admin/Dashboard') ?>" class="brand-link">
-      <img src="<?= base_url('AdminLTE') ?>/dist/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
-      <span class="brand-text font-weight-light">AdminLTE 3</span>
+      <img src="<?= base_url('foto/logo/'.$setting['logo_desa']) ?>" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+      <span class="brand-text font-weight-light"><?= $setting['header'] ?></span>
     </a>
 
     <!-- Sidebar -->
@@ -72,18 +71,6 @@ scratch. This page gets rid of all links and provides the needed markup only.
           <a href="#" class="d-block"><?= session()->get('nama_user') ?></a>
         </div>
       </div>
-
-      <!-- SidebarSearch Form -->
-      <!-- <div class="form-inline">
-        <div class="input-group" data-widget="sidebar-search">
-          <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
-          <div class="input-group-append">
-            <button class="btn btn-sidebar">
-              <i class="fas fa-search fa-fw"></i>
-            </button>
-          </div>
-        </div>
-      </div> -->
 
       <!-- Sidebar Menu -->
       <nav class="mt-2">
@@ -131,7 +118,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
           </li>
           <li class="nav-item">
               <a href="<?= base_url('Admin/Lembaga') ?>" class="nav-link <?= (isset($menu) ? $menu : '') == 'lembaga' ? 'active' : '' ?>">
-              <i class="nav-icon fas fa-graduation-cap"></i>
+              <i class="nav-icon fas fa-university"></i>
               <p>
                 Lembaga
               </p>
@@ -139,7 +126,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
           </li>
           <li class="nav-item">
               <a href="<?= base_url('Admin/Berita') ?>" class="nav-link <?= (isset($menu) ? $menu : '') == 'berita' ? 'active' : '' ?>">
-              <i class="nav-icon fas fa-graduation-cap"></i>
+              <i class="nav-icon fas fa-newspaper"></i>
               <p>
                 Berita
               </p>
@@ -234,7 +221,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
       Anything you want
     </div>
     <!-- Default to the left -->
-    <strong>Copyright &copy; <?= date('Y') ?> <a href="https://adminlte.io">AdminLTE.io</a>.</strong> All rights reserved.
+    <strong>Copyright &copy; <?= date('Y') ?> <a href="https://adminlte.io">Ern-project</a>.</strong> All rights reserved.
   </footer>
 </div>
 <!-- ./wrapper -->

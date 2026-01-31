@@ -30,8 +30,9 @@ $routes->setAutoRoute(true);
 // We get a performance increase by specifying the default route.
 $routes->get('/', 'Home::index');
 
-// Public berita detail (front)
-$routes->get('berita/(:num)', 'Home::detail/$1');
+// Public berita list & detail (front)
+$routes->get('berita', 'Front\Berita::index');
+$routes->get('berita/(:num)', 'Front\Berita::detail/$1');
 
 // Front Lembaga
 $routes->get('lembaga', 'Front\Lembaga::index');

@@ -10,6 +10,7 @@ class ModelSetting extends Model
     protected $primaryKey = 'id';
     protected $allowedFields = [
         'logo_desa',
+        'header',
         'nama_desa',
         'foto_desa',
         'alamat',
@@ -30,7 +31,7 @@ class ModelSetting extends Model
         
     ];
 
-    public function DataKampus()
+    public function DataDesa()
     {
         return $this->db->table('tbl_desa')->where('id','1')->get()->getRowArray();
     }

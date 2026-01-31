@@ -39,13 +39,24 @@
                   </div>    
                 </div>
                 <div class="row">
-                  <div class="col-sm-12">
-                  <div class="form-group">
-                    <label>Ganti Sambutan Kades</label>
-                    <textarea name="sambutan" class="form-control" rows="10"><?= $setting['sambutan'] ?? '' ?></textarea>
-                    </div>
-                    </div>
+              <div class="col-md-12">
+                <div class="card card-outline card-info">
+                  <div class="card-header">
+                    <h3 class="card-title">
+                      Sambutan Kades
+                    </h3>
+                  </div>
+                  <!-- /.card-header -->
+                  <div class="card-body">
+                    <textarea class="summernote" name="sambutan">
+                      <?= $setting['sambutan'] ?? '' ?>
+                    </textarea>
+                  </div>
+                  <!-- /.card-body -->
                 </div>
+              </div>
+              <!-- /.col-->
+            </div>
 
             <button class="btn btn-primary btn-flat" type="submit">Simpan</button>
             <a href="<?= base_url('admin/setting/logo') ?>"class="btn btn-success btn-flat">Kembali</a>

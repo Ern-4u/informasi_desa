@@ -59,7 +59,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                     <div class="form-group">
-                    <label>Jam Opasional</label>
+                    <label>Hari(Jam) Opasional</label>
                     <input type="text" name="operasional" value="<?= $setting['operasional'] ?? '' ?>" placeholder="Jam Opasional" class="form-control <?= isset(session('errors')['operasional']) ? 'is-invalid' : '' ?>">
                     <div class="invalid-feedback">
                         <?= session('errors')['operasional'] ?? '' ?>
@@ -106,7 +106,7 @@
                       <div class="form-group">
                         <label class="mt-3">Foto Desa</label>
                         <div>
-                        <img type="image" src="<?= base_url('uploads/foto/'. ($setting['foto_desa'] ?? '')) ?>" width="250px">
+                        <img type="image" src="<?= base_url('foto/desa/'. ($setting['foto_desa'] ?? '')) ?>" width="250px">
                         </div>
                         <label> Ganti Foto Desa</label>
                         <input type="file" name="foto_desa" class="form-control" accept="image/*">

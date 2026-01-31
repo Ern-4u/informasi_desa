@@ -23,7 +23,7 @@
                         
                         <label class="mt-3">Logo Website</label>
                         <div>
-                        <img type="image" src="<?= base_url('uploads/logo/'. ($setting['logo_desa'] ?? '')) ?>" width="250px">
+                        <img type="image" src="<?= base_url('foto/logo/'. ($setting['logo_desa'] ?? '')) ?>" width="250px">
                         </div>
                         <label> Ganti Logo Website</label>
                         <input type="file" name="logo_desa" class="form-control" accept="image/*">
